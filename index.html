@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GeoFugas</title>
+  </head>
+  <body>
+    <div id="authView" class="auth-view">
+      <section class="auth-card">
+        <p class="eyebrow">Plataforma operativa</p>
+        <h1>GeoFugas</h1>
+        <form id="loginForm" class="auth-form">
+          <label>
+            Correo
+            <input id="emailInput" type="email" autocomplete="email" required>
+          </label>
+          <label>
+            Contrasena
+            <input id="passwordInput" type="password" autocomplete="current-password" required>
+          </label>
+          <button class="primary-btn full" type="submit">
+            <span data-lucide="log-in"></span>
+            <span>Entrar</span>
+          </button>
+        </form>
+        <button class="ghost-btn full" id="signupBtn" type="button">
+          <span data-lucide="user-plus"></span>
+          <span>Crear usuario de registro</span>
+        </button>
+        <p class="auth-note" id="authNote"></p>
+      </section>
+    </div>
+
+    <div id="appView" class="app-shell hidden">
+      <aside class="sidebar" aria-label="Panel de herramientas">
+        <header class="brand">
+          <div>
+            <p class="eyebrow">Sistema de campo</p>
+            <h1>GeoFugas</h1>
+            <p class="session-line" id="sessionLine"></p>
+          </div>
+          <div class="brand-actions">
+            <button class="icon-btn" id="locateBtn" type="button" title="Usar mi ubicacion" aria-label="Usar mi ubicacion">
+              <span data-lucide="crosshair"></span>
+            </button>
+            <button class="icon-btn" id="logoutBtn" type="button" title="Salir" aria-label="Salir">
+              <span data-lucide="log-out"></span>
+            </button>
+          </div>
+        </header>
+
+        <section class="panel search-panel" aria-label="Busqueda">
+          <div class="tabs" role="tablist" aria-label="Tipo de busqueda">
+            <button class="tab active" type="button" data-tab="address" role="tab" aria-selected="true">Direccion</button>
+            <button class="tab" type="button" data-tab="coords" role="tab" aria-selected="false">Coordenadas</button>
+          </div>
+          <form class="search-form active" id="addressForm">
+            <label for="addressInput">Buscar lugar</label>
+            <div class="input-row">
+              <input id="addressInput" type="search" placeholder="Ej. Oaxaca Centro" autocomplete="off">
+              <button class="primary-btn" type="submit">
+                <span data-lucide="search"></span>
+                <span>Buscar</span>
+              </button>
+            </div>
+          </form>
+          <form class="search-form" id="coordsForm">
+            <div class="coord-grid">
+              <label>
+                Latitud
+                <input id="latInput" type="number" step="any" placeholder="19.4326">
+              </label>
+              <label>
+                Longitud
+                <input id="lngInput" type="number" step="any" placeholder="-99.1332">
+              </label>
+            </div>
+            <button class="primary-btn full" type="submit">
+              <span data-lucide="map-pin"></span>
+              <span>Ir al punto</span>
+            </button>
+          </form>
+        </section>
+
+        <section class="panel" aria-label="Registro de punto" id="capturePanel">
+          <form id="pointForm">
+            <div class="section-heading">
+              <h2>Nuevo reporte</h2>
+              <button class="ghost-btn" id="useMapCenterBtn" type="button">
+                <span data-lucide="plus"></span>
+                <span>Centro</span>
+              </button>
+            </div>
+            <div class="coord-grid">
+              <label>
+                Tipo de reparacion
+                <select id="pointType" required>
+                  <option value="FUGA">FUGA</option>
+                  <option value="BACHE">BACHE</option>
+                </select>
+              </label>
+              <label id="leakTypeGroup">
+                Tipo de fuga
+                <select id="pointLeakType" required>
+                  <option value="LINEA">Linea</option>
+                  <option value="TOMA">Toma</option>
+                  <option value="DRENAJE">Drenaje</option>
+                </select>
+              </label>
+              <label>
+                Estatus
+                <select id="pointStatus" required>
+                  <option value="PENDIENTE">PENDIENTE</option>
+                  <option value="EN PROCESO">EN PROCESO</option>
+                  <option value="REPARADO">REPARADO</option>
+                  <option value="CANCELADO">CANCELADO</option>
+                </select>
+              </label>
+            </div>
+            <label>
+              Comentarios
+              <textarea id="pointNote" rows="3" placeholder="Observaciones de campo"></textarea>
+            </label>
+            <label class="photo-picker">
+              Foto
+              <span class="photo-drop">
+                <span data-lucide="camera"></span>
+                <span id="photoFileName">Seleccionar imagen</span>
+              </span>
+              <input id="pointPhoto" type="file" accept="image/*" capture="environment">
+            </label>
+            <div class="photo-preview empty" id="photoPreview">
+              <span>Sin foto seleccionada</span>
+              <button class="mini-btn delete" id="removePhotoBtn" type="button" title="Quitar foto" aria-label="Quitar foto">
+                <span data-lucide="x"></span>
+              </button>
+            </div>
+            <div class="coord-grid">
+              <label>
+                Latitud
+                <input id="pointLat" type="number" step="any" required>
+              </label>
+              <label>
+                Longitud
+                <input id="pointLng" type="number" step="any" required>
+              </label>
+            </div>
+            <button class="primary-btn full" type="submit">
+              <span data-lucide="save"></span>
+              <span>Guardar reporte</span>
+            </button>
+          </form>
+        </section>
+
+        <section class="panel" aria-label="Herramientas de datos">
+          <div class="section-heading">
+            <h2>Datos</h2>
+            <span class="counter" id="pointCounter">0 reportes</span>
+          </div>
+          <div class="button-grid">
+            <button class="tool-btn" id="exportExcelBtn" type="button" title="Exportar Excel">
+              <span data-lucide="file-spreadsheet"></span>
+              <span>Excel</span>
+            </button>
+            <button class="tool-btn" id="exportCsvBtn" type="button" title="Exportar CSV">
+              <span data-lucide="table"></span>
+              <span>CSV</span>
+            </button>
+            <button class="tool-btn" id="refreshBtn" type="button" title="Actualizar">
+              <span data-lucide="refresh-cw"></span>
+              <span>Actualizar</span>
+            </button>
+            <button class="tool-btn" id="fitBtn" type="button" title="Ver todos">
+              <span data-lucide="scan"></span>
+              <span>Ver todos</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="point-list" aria-label="Reportes guardados">
+          <div class="section-heading list-heading">
+            <h2>Reportes</h2>
+            <span class="live-badge" id="syncBadge">Local</span>
+          </div>
+          <div class="status-filters hidden" id="statusFilters" aria-label="Filtros por estatus">
+            <button class="filter-btn active" type="button" data-status-filter="TODOS">Todos</button>
+            <button class="filter-btn" type="button" data-status-filter="PENDIENTE">Pendientes</button>
+            <button class="filter-btn" type="button" data-status-filter="EN PROCESO">En proceso</button>
+            <button class="filter-btn" type="button" data-status-filter="REPARADO">Reparadas</button>
+          </div>
+          <div id="pointsList" class="points-list"></div>
+        </section>
+      </aside>
+
+      <main class="map-area">
+        <div id="map" aria-label="Mapa interactivo"></div>
+        <div class="map-toolbar" aria-label="Herramientas de mapa">
+          <button class="map-btn active" type="button" data-layer="streets" title="Calles" aria-label="Calles">
+            <span data-lucide="map"></span>
+          </button>
+          <button class="map-btn" type="button" data-layer="satellite" title="Satelite" aria-label="Satelite">
+            <span data-lucide="globe-2"></span>
+          </button>
+          <button class="map-btn" id="measureBtn" type="button" title="Medir distancia" aria-label="Medir distancia">
+            <span data-lucide="ruler"></span>
+          </button>
+        </div>
+        <div class="status-bar" id="statusBar">Haz clic en el mapa para capturar coordenadas.</div>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
